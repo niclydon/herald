@@ -85,6 +85,7 @@ set(GADGET_REQUIRES
     spi_flash
     esp_psram
     nvs_flash
+    network_proxy
     esp_wifi
     esp_event
     esp_netif
