@@ -1,0 +1,9 @@
+# Herald BLE audio variant: loaded by tools/board.sh board
+# hw678-n16r8-herald-ble, after devices/sdkconfig.hw678-n16r8-herald.
+# Adds the musegadgets BLE audio service beside Herald's Wi-Fi path and
+# its own BLE central (ble_central). Herald has speaker output but no
+# microphone, so this is for BLE setup, status and playback-side use;
+# compile verification pending (no ESP-IDF on this host).
+
+CONFIG_MUSE_GADGET_BLE_AUDIO=y
+CONFIG_BT_NIMBLE_ATT_PREFERRED_MTU=247

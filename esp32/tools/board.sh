@@ -50,6 +50,7 @@
 #   n16r8-speaker
 #              Bare HW678 N16R8 with NS4168 on GPIO4/5/6
 #   hw678-n16r8-herald
+#   hw678-n16r8-herald-ble
 #              Herald: HW678 N16R8, two RGB LEDs and NS4168 speaker
 #   xiao-s3   Deprecated compatibility alias for hw678-n16r8-herald
 #   waveshare-c6-lcd-147
@@ -143,6 +144,13 @@ case "$BOARD" in
     # xiao-s3 is retained only for existing local build scripts.
     TARGET=esp32s3
     DEFAULTS="$DEFAULTS;devices/sdkconfig.n16r8-speaker;devices/sdkconfig.hw678-n16r8-herald"
+    PORTS="/dev/cu.usbmodem* /dev/ttyACM*"
+    ;;
+  hw678-n16r8-herald-ble)
+    # Herald plus the musegadgets BLE audio service (see
+    # devices/sdkconfig.hw678-n16r8-herald-ble).
+    TARGET=esp32s3
+    DEFAULTS="$DEFAULTS;devices/sdkconfig.n16r8-speaker;devices/sdkconfig.hw678-n16r8-herald;devices/sdkconfig.hw678-n16r8-herald-ble"
     PORTS="/dev/cu.usbmodem* /dev/ttyACM*"
     ;;
   espressif-s3-devkitc-1|n16r8-speaker)
