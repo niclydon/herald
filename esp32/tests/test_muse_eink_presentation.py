@@ -1,11 +1,16 @@
 # Copyright (c) Meta Platforms, Inc. and affiliates.
+#
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
-# You may obtain a copy at http://www.apache.org/licenses/LICENSE-2.0
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
 # Unless required by applicable law or agreed to in writing, software
 # distributed under the License is distributed on an "AS IS" BASIS,
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and limitations.
+# See the License for the specific language governing permissions and
+# limitations under the License.
 
 """Positive SDK text-validation and network-row correctness checks; no device/network IO."""
 import os
@@ -13,8 +18,12 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
+import sys
 import tempfile
 import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # its helpers, also when run from esp32/ as tests.<module>
+from host_freeink import freeink_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EINK = ROOT / "components/muse/eink"
@@ -28,10 +37,8 @@ def section(source, start, end):
 class _CompiledFixture(unittest.TestCase):
     @classmethod
     def compile(cls, harness, parts):
-        source = Path(os.environ.get("FREEINK_SOURCE_DIR", ROOT / "managed_components/freeink-sdk"))
+        source = freeink_dir()
         ui = source / "libs/ui/FreeInkUI"
-        if not (ui / "include/FreeInkApp.h").is_file():
-            raise AssertionError("Set FREEINK_SOURCE_DIR to the unchanged pinned FreeInk checkout")
         cls.temp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.temp.cleanup)
         out = Path(cls.temp.name)
