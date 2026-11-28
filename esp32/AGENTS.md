@@ -527,8 +527,8 @@ Third-party code keeps its upstream license and header: `minimp3.h` (CC0),
 `components/esp_lcd_gc9107` (Apache-2.0, Espressif),
 `main/epd_ssd1677.c` (MIT, Seeed-reTerminal-E10xx-Firmware),
 `main/epd_it8951.c` and `main/uc8179_gray4_lut.h` (MIT, Seeed_GFX2),
-`components/tinyh264/src` (Apache-2.0, the Android Open Source Project) and
-`components/libvpx_vp8/src` (BSD-3-Clause and `PATENTS`, the WebM Project).
+`../xplat/tinyh264/src` (Apache-2.0, the Android Open Source Project) and
+`../xplat/libvpx_vp8/src` (BSD-3-Clause and `PATENTS`, the WebM Project).
 Each third-party file is listed under License in `README.md` and the root
 `README.md`; add a new one to both.
 Don't restyle them or replace their headers with the Apache one; `components/minimp3/README.md` says how to
@@ -766,9 +766,11 @@ builds, the DevKitC-1 default included, don't have the option and don't change.
 
 Link's control stream, tunnel and agent-name fetch use the VM's Gadget API
 (`ServiceType::Gadget`: `/api/gadget/control`, `/api/gadget/tunnel` and
-`/api/gadget/me`). The device session over BLE (BLE-only gadgets, through the
-phone's relay) keeps its control stream on the daemon's `POST /link-control`.
-The requests below go to the VM's daemon.
+`/api/gadget/me`), and avatar sync and its clip export read
+`/api/gadget/identity` and its avatar files through
+`noise_ctrl_req_open_gadget_api()`. The device session over BLE (BLE-only
+gadgets, through the phone's relay) keeps its control stream on the daemon's
+`POST /link-control`. The requests below go to the VM's daemon.
 
 `CONFIG_HOMEHUB_DAEMON_REQUESTS` (on by default, on every board, Link-only
 builds included) lets firmware open its own HTTP requests to the VM's daemon
@@ -800,8 +802,9 @@ call's `POST /voice/realtime` and `POST /voice/end-call`:
   `file` part. Send the body in pieces (below); the `file` part has no size
   cap of its own, and each text field is capped at 64 KB. There's no append:
   a file is written in one upload.
-- `GET /identity`: the user's Muse identity, whose avatar the avatar face and
-  avatar sync follow (`main/mg_face.c`, `main/avatar_sync.c`).
+- `GET /identity`: the user's Muse identity, whose avatar the avatar face
+  follows (`main/mg_face.c`). Avatar sync reads `/api/gadget/identity`
+  instead (above).
 
 `POST /fs/read` and `POST /fs/write` are owner-only: a gadget's credentials
 get 403 there. There are no list or stat routes for gadgets.
@@ -898,8 +901,9 @@ the design, the Wi-Fi protocol and the numbers.
   UI streams (one to one) are placed as before. `tests/test_muse_video_fit.py`
   renders each round board's picture and checks the circle, the centering,
   the window's alignment, the suggestions and the square panels.
-- **Pieces:** `components/tinyh264` and `components/libvpx_vp8` (the
-  decoders, behind `muse_vdec.c`),
+- **Pieces:** `../xplat/tinyh264` and `../xplat/libvpx_vp8` (the
+  decoders, behind `muse_vdec.c`; `components/tinyh264` and
+  `components/libvpx_vp8` build them),
   `components/muse_vstream` (the receive ring and frame format any transport
   shares), `components/muse/muse_video.c` (decode and show tasks, pacing,
   bands, the view), `muse_video_fit.c` (where the picture goes: fit, or a
