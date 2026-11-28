@@ -100,7 +100,9 @@ mirror at 440e06f today (an isolated selection failed
 7/3 there, matching Herald's tree, and the video pacing
 test fails in isolation on both trees); and the remaining
 full-run-only failures pass in isolation on Herald
-(playback_flush family, wakeword_cli preroll). No test
+(wakeword_cli preroll, and the held-fragment members
+held_fragments_play_as_whole_frames and
+held_words_between_frame_boundaries_split_the_reply_where_they_fall). No test
 process was left alive after any run. ShellCheck on
 linux/install.sh: clean, exit 0. The esp32/tests host
 harness was not re-attempted: it does not complete on
