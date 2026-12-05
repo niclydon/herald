@@ -35,6 +35,19 @@ typedef enum {
     LED_STATE_WS_DISCONNECTED,
     LED_STATE_UNPAIRED,
     LED_STATE_ERROR,
+    // Device-key session failures (none erases the key; the device keeps retrying).
+    // The VM does not know the key (close 4404) or revoked it (4410): re-pair.
+    LED_STATE_DEVICE_RELINK_NEEDED,
+    // The VM's device store is locked until the owner unlocks it (4423).
+    LED_STATE_DEVICE_WAITING_UNLOCK,
+    // The VM refused the device session (4403).
+    LED_STATE_DEVICE_REJECTED,
+    // The VM's auth service is unavailable (4503).
+    LED_STATE_DEVICE_AUTH_UNAVAILABLE,
+    // The VM could not prove it holds the device key.
+    LED_STATE_VM_PROOF_MISMATCH,
+    // The VM's attestation did not verify.
+    LED_STATE_ATTESTATION_FAILED,
 } led_state_t;
 
 bool led_status_init(void);
@@ -64,6 +77,12 @@ bool led_status_draw_rect(int x, int y, int w, int h, const uint16_t *pixels);
 // (a second or two in black and white, about 30 s in six colours). LCDs have
 // shown each draw already.
 void led_status_draw_done(void);
+
+#if CONFIG_HOMEHUB_LED_BACKEND_OLIGHKER_AIO_01_EPD420_4C
+// Commit a decoded image or discard its staged pixels on fetch failure.
+bool epd420_begin_image(void);
+bool epd420_finish_image(bool decoded);
+#endif
 // Clear the image and bring back the animation and title.
 void led_status_show_animation(void);
 

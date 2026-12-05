@@ -108,6 +108,10 @@
     ]
   },
   {
+    "board": "olighker-esp32-aio-01-epd420-4c-muse",
+    "name": "OLIGHKER-ESP32-AIO-01-EPD420-4C-MUSE"
+  },
+  {
     "board": "home-assistant-voice",
     "name": "Home Assistant Voice Preview Edition",
     "usb": [
@@ -146,6 +150,13 @@
   {
     "board": "muse-waveshare-s3-216",
     "name": "Waveshare ESP32-S3-Touch-AMOLED-2.16",
+    "usb": [
+      "303a:1001"
+    ]
+  },
+  {
+    "board": "muse-opengnd-sku01",
+    "name": "OpenGND S1",
     "usb": [
       "303a:1001"
     ]
