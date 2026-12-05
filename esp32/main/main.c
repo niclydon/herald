@@ -42,6 +42,7 @@ void external_rgb_test_start(void);
 #endif
 #if CONFIG_HOMEHUB_I2S_SPEAKER
 #include "speaker.h"
+#endif
 #if CONFIG_MUSE_POWER_TEST
 #include "muse_power_test.h"
 #endif
@@ -168,6 +169,7 @@ void app_main(void) {
     extern void pipeline_bench_main(void);
     pipeline_bench_main();
     return;
+#endif
 #if CONFIG_HOMEHUB_EXTERNAL_RGB_TEST
     external_rgb_test_start();
 #if CONFIG_HOMEHUB_REMOTE_LEDS
