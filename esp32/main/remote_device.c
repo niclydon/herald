@@ -110,7 +110,7 @@ static void network_worker(void *arg) {
         if(!have||!ssid[0]) result=command_error("not_configured","No stored Wi-Fi network");
         else {
             wifi_mgr_disconnect();
-            bool ok=wifi_mgr_connect(ssid,password,30000);
+            bool ok=wifi_mgr_connect(ssid,password,password[0] ? WIFI_KNOWN_AUTH_PSK : WIFI_KNOWN_AUTH_OPEN,30000);
             result=ok?success(wifi_status()):command_error("connect_failed","Stored network did not reconnect within 30 seconds");
         }
         memset(password,0,sizeof(password));
